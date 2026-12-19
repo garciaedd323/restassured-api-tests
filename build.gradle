@@ -20,6 +20,8 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     testImplementation 'io.rest-assured:rest-assured:7.0.0'
+    testImplementation 'io.rest-assured:json-path-gpath:7.0.0'
+    testImplementation 'com.fasterxml.jackson.core:jackson-databind:2.23.1'
 }
 
 test {
