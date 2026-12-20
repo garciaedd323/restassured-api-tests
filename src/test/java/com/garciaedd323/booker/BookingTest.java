@@ -85,6 +85,29 @@ public class BookingTest {
 
     }
 
+    @Test
+    @DisplayName("delete booking by id after created")
+    void deleteBooking(){
+        int id = createTestBooking();
+        given()
+                .baseUri("https://restful-booker.herokuapp.com")
+                .cookie("token", token)
+                .when()
+                .delete("/booking/{id}", id)
+                .then()
+                .statusCode(201);
+
+        createdIds.remove(Integer.valueOf(id));
+
+        given()
+                .baseUri("https://restful-booker.herokuapp.com")
+                .when()
+                .get("/booking/{id}", id)
+                .then()
+                .statusCode(404);
+
+    }
+
     @AfterEach
     void cleanUp(){
         for (int id: createdIds){
