@@ -33,6 +33,36 @@ public class BookingTest {
 
     }
 
+    private int createTestBooking() {
+        int id = given()
+                .baseUri("https://restful-booker.herokuapp.com")
+                .contentType("application/json")
+                .body(BookingData.NEW_BOOKING)
+                .when()
+                .post("/booking")
+                .then()
+                .statusCode(200)
+                .extract().path("bookingid");
+        createdIds.add(id);
+        return id;
+    }
+
+    @Test
+    @DisplayName("updating a booking replaces its data")
+    void updateBooking(){
+         int id = createTestBooking();
+               given()
+                       .baseUri("https://restful-booker.herokuapp.com")
+                       .cookie("token", token)
+                       .contentType("application/json")
+                       .body(BookingData.UPDATE_BOOKING)
+                       .when()
+                       .put("/booking/{id}", id)
+                       .then()
+                       .statusCode(200)
+                       .body("", equalTo(BookingData.UPDATE_BOOKING));
+    }
+
 
     @Test
     @DisplayName("creating a booking returns it with an id")
